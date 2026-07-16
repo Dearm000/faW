@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="安言 · 个人履历档案" />
+    <title>安言 · 个人履历</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root { --ink:#f7f8ff; --muted:#a9b0c4; --violet:#8e7dff; --cyan:#6fdfff; --line:rgba(255,255,255,.12); --bg:#070912; }
+      * { box-sizing:border-box; } html { background:var(--bg); } body { min-height:100vh; margin:0; color:var(--ink); background:radial-gradient(circle at 20% 0%,#241d5a 0,transparent 32rem),radial-gradient(circle at 100% 80%,#073a4b 0,transparent 34rem),var(--bg); font-family:"Noto Sans SC",sans-serif; overflow-x:hidden; }
+      body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.13; background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px); background-size:54px 54px; mask-image:linear-gradient(to bottom,black,transparent 70%); }
+      .wrap { width:min(1220px,calc(100% - 44px)); margin:auto; } header { height:84px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+      .brand,.meta { font:500 12px "DM Mono",monospace; letter-spacing:.14em; color:var(--muted); } .pulse { display:inline-block; width:8px; height:8px; margin-right:8px; border-radius:50%; background:#67e8a1; box-shadow:0 0 18px #67e8a1; }
+      main { min-height:calc(100vh - 84px); padding:32px 0 44px; }
+      .dossier { position:relative; min-height:calc(100vh - 160px); display:grid; grid-template-columns:minmax(260px,.8fr) minmax(0,1.7fr); gap:28px; padding:28px; overflow:hidden; border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.018)); box-shadow:0 24px 90px rgba(0,0,0,.32); }
+      .dossier:after { content:""; position:absolute; top:0; right:6%; width:180px; height:3px; background:linear-gradient(90deg,var(--violet),var(--cyan)); box-shadow:0 0 22px var(--cyan); }
+      .identity { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:10px 16px; }
+      .avatar-shell { width:142px; height:142px; padding:5px; margin-bottom:28px; border-radius:50%; background:linear-gradient(135deg,var(--violet),var(--cyan)); box-shadow:0 0 0 8px rgba(139,124,255,.1),0 22px 52px rgba(75,74,226,.35); animation:rise .7s .05s both; }
+      .avatar { width:100%; height:100%; border:4px solid #101321; border-radius:50%; object-fit:cover; background:#171a29; }
+      .kicker { margin:0 0 12px; color:var(--cyan); font:500 12px "DM Mono",monospace; letter-spacing:.16em; animation:rise .7s .12s both; }
+      h1 { margin:0; font-size:clamp(52px,7vw,88px); line-height:.98; letter-spacing:-.075em; animation:rise .7s .2s both; }
+      .role { max-width:250px; margin:18px 0 26px; color:var(--muted); line-height:1.8; font-size:14px; animation:rise .7s .28s both; }
+      .contact { display:inline-flex; align-items:center; padding:12px 17px; border-radius:10px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:14px; transition:.2s; animation:rise .7s .36s both; } .contact:hover { transform:translateY(-2px); border-color:var(--cyan); background:rgba(111,223,255,.09); }
+      .records { min-width:0; padding:4px 0; } .records-head { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin:0 0 16px; } .records-head h2 { margin:0; font-size:21px; letter-spacing:-.03em; } .records-head span { color:var(--muted); font:400 11px "DM Mono",monospace; }
+      .stream { max-height:calc(100vh - 220px); padding:2px 10px 8px 2px; overflow:auto; scrollbar-color:#5f5a98 transparent; scrollbar-width:thin; }
+      .group { margin:0 0 16px; padding:14px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:rgba(2,5,14,.31); }
+      .group-title { display:flex; align-items:center; gap:9px; margin:0 0 10px; color:#dfe6ff; font:500 11px "DM Mono",monospace; letter-spacing:.12em; } .group-title:before { content:""; width:7px; height:7px; border-radius:50%; background:var(--violet); box-shadow:0 0 14px var(--violet); }
+      .entry { display:block; padding:8px 11px; margin:6px 0; border-left:1px solid rgba(111,223,255,.45); background:linear-gradient(90deg,rgba(111,223,255,.08),transparent); color:#d6dbeb; font-size:13px; line-height:1.62; opacity:0; transform:translateX(60px); animation:enterRight .58s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * .075s + .3s); }
+      .entry.left { transform:translateX(-60px); border-left:0; border-right:1px solid rgba(142,125,255,.5); background:linear-gradient(270deg,rgba(142,125,255,.10),transparent); text-align:right; animation-name:enterLeft; }
+      .entry strong { color:#fff; font-weight:700; } .note { color:var(--muted); }
+      @keyframes rise { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } } @keyframes enterRight { to { opacity:1; transform:translateX(0); } } @keyframes enterLeft { to { opacity:1; transform:translateX(0); } }
+      footer { padding:0 0 28px; color:#757c90; font:400 11px "DM Mono",monospace; letter-spacing:.08em; }
+      @media (max-width:800px) { .dossier { grid-template-columns:1fr; padding:22px; } .identity { padding:4px; } .avatar-shell { width:100px; height:100px; margin-bottom:18px; } .role { margin:12px 0 18px; max-width:none; } .stream { max-height:none; overflow:visible; } .dossier { overflow:visible; } }
+      @media (max-width:480px) { .wrap { width:min(100% - 28px,1220px); } .meta { display:none; } main { padding-top:18px; } .dossier { padding:18px; border-radius:18px; } h1 { font-size:58px; } .entry { font-size:12px; } }
+      @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; animation-delay:0ms!important; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header><div class="brand">ANYAN / DOSSIER 2025</div><div class="meta"><span class="pulse"></span>PUBLIC PROFILE</div></header>
+      <main>
+        <section class="dossier" aria-label="安言个人履历">
+          <aside class="identity">
+            <div class="avatar-shell"><img class="avatar" src="https://q.qlogo.cn/headimg_dl?dst_uin=1156288777&spec=640" alt="安言的 QQ 头像" /></div>
+            <p class="kicker">PROFILE / 安言</p><h1>安言</h1>
+            <p class="role">MC 圈组织履历档案<br />2025 年生存圈、国战圈及虚拟国等圈层履历展示</p>
+            <a class="contact" href="https://wpa.qq.com/msgrd?v=3&uin=1156288777&site=qq&menu=yes" target="_blank" rel="noreferrer">QQ 联系</a>
+          </aside>
+          <section class="records">
+            <div class="records-head"><h2>履历档案</h2><span>LIVE / SEQUENTIAL REVEAL</span></div>
+            <div class="stream">
+              <div class="group"><p class="group-title">身份与组织</p>
+                <span class="entry" style="--i:1"><strong>仙家军现任站长</strong> · 大砍帮历代总编 · 宇帅刀子黑水管理层</span>
+                <span class="entry left" style="--i:2">温柔乡创始人 · 秩序创始人 · 兰亭序创始人 · 白岚掌权人等组织创始人</span>
+                <span class="entry" style="--i:3">静心社创始人 · 天岚老大 · 花火老大 · 凌霄盟历代老大 · 零火老大</span>
+                <span class="entry left" style="--i:4">天火盟掌权人 · 蓬莱老大 · 全性老大 · 刹殿老大 · 长山老大</span>
+                <span class="entry" style="--i:5">和府历代老大 · 九重天历代老大 · 黑门历代老大 · 东方堂老大 · 黑星老大</span>
+                <span class="entry left" style="--i:6">公府老大 · 白旗老大 · 黑水新闻社老大 · 君临老大 · 沧源老大</span>
+                <span class="entry" style="--i:7">云鹤高层 · 三星高层 · 天翼高层 · 劫难高层 · 净联高层 · 银河体系高层</span>
+                <span class="entry left" style="--i:8">九重天高层 · 双天高层 · 东方树叶高层</span>
+              </div>
+              <div class="group"><p class="group-title">圈层履历</p>
+                <span class="entry" style="--i:9"><strong>500+ 组织高层</strong> · 2025 年 MC 生存圈皇帝</span>
+                <span class="entry left" style="--i:10">MC 国战圈、MC 虚拟国等各圈皇帝 · 共协联合创始人 · SWI 联邦老大</span>
+              </div>
+              <div class="group"><p class="group-title">名徒 / 核心成员</p>
+                <span class="entry" style="--i:11"><strong>初月</strong>：凌霄盟历代老大、长山掌权人、刹殿掌权人、零火老大、却门老大、幻想乡老大、日始老大、云鹤老大、长风高层、净天高层、东联高层</span>
+                <span class="entry left" style="--i:12"><strong>林清玄</strong>：静心社、铃兰、九霄、天使维基创始人；猫熊帮总编；黑水、凌霄盟、零火历代老大；却门、温柔乡、黑门、东联、花火老大</span>
+                <span class="entry" style="--i:13"><strong>GH</strong>：天火盟创始人、花火掌权人、白旗版权人、静心社总司令；三山、沧海观、九重天、剑斩、温柔乡、日启历代；零火、东联高层</span>
+                <span class="entry left" style="--i:14"><strong>霍明远</strong>：相如梦、温柔乡、美人鱼维基、黑水新闻社历代；零火、东联高层</span>
+              </div>
+              <div class="group"><p class="group-title">名徒 / 各圈成员</p>
+                <span class="entry" style="--i:15">花白：天翼、净联、温柔乡老大　·　小李：剑岩体系老大、剑岩老大　·　蚂蚁：劫难老大、温柔乡老大</span>
+                <span class="entry left" style="--i:16">鹤优：云鹤老大、全性老大　·　小欣：九重天老大、噩梦大将　·　透龙：零火老大、美人鱼老大</span>
+                <span class="entry" style="--i:17">歆祸：双天老大、天岚老大　·　苦海：公府老大、君临、兰亭序老大　·　天中：林地府邸老大、生存圈高层</span>
+                <span class="entry left" style="--i:18">神户：东方树叶老大　·　神代：中原老大、双天老大　·　德尔塔：剑域老大　·　仓鼠：北洋工会老大</span>
+                <span class="entry" style="--i:19">江南：剑岩老大、白旗老大　·　辛弃疾：天使维基老大　·　hea：德联邦老大、生存圈高层</span>
+                <span class="entry left" style="--i:20">仙斩：美人鱼老大、北洋蓬莱老大　·　波斯：红铁代理老大、Liter 老大　·　离别意：终末体系、静心社老大　·　胖达：神风驻生存圈负责人</span>
+                <span class="entry" style="--i:21"><strong>等上百名分布于各圈的高层徒弟</strong></span>
+              </div>
+              <div class="group"><p class="group-title">联系</p><span class="entry left" style="--i:22">有意交流，请通过 QQ 联系。<span class="note">档案将持续更新。</span></span></div>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer>© 2026 · ANYAN DOSSIER</footer>
+    </div>
+  </body>
+</html>
